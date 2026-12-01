@@ -122,8 +122,9 @@ def versioned(src):
     with open(os.path.join(ROOT, src), "rb") as f:
         return src + "?v=" + hashlib.sha1(f.read()).hexdigest()[:8]
 
-# Photos the shop has agreed to (Petillant: 2026-11-07, owner's blanket OK; Hanamichi: photo OK per the shop sheet)
+# Photos the shop has agreed to (Petillant: 2026-11-07, owner's blanket OK; Hanamichi: photo OK per the shop sheet; Shigeno: 2026-12-01, owner's blanket OK)
 PHOTO = {
+  "sushi": ("img/shigeno.jpg", {"en": "The chef of Sushi Shigeno laughing behind the counter, with a hairy crab and the day's fish in front", "ja": "鮨繁乃の大将が、毛ガニとその日のネタを前に、カウンターの向こうで笑っているところ"}),
   "casual": ("img/hanamichi-counter.jpg", {"en": "Drinks and small dishes on the counter at Hanamichi", "ja": "花道のカウンターに並んだお酒と小鉢"}),
   "usual": ("img/hanamichi.jpg", {"en": "The okami of Hanamichi smiling behind the counter", "ja": "花道の女将さんが、カウンターの向こうで笑っているところ"}),
   "french": ("img/petillant.jpg", {"en": "The owner-chef of Pétillant plating a dish at the counter", "ja": "ペティヤンの店主が、カウンターの前で料理を盛り付けているところ"}),
@@ -273,7 +274,7 @@ def top_page(lang, other):
 {plan_block(T["usual"], P[3], photo("usual"))}
 <p class="small">{e(T["combos"])}</p>
 <div class="plan"><p class="meta">{e(meta)}</p><h3>{e(h)}</h3><p class="sub">{e(desc)}</p>
-<div class="two">{opt_block(T["sushi"], P[4])}{opt_block(T["french"], P[5], photo("french"))}</div>
+<div class="two">{opt_block(T["sushi"], P[4], photo("sushi"))}{opt_block(T["french"], P[5], photo("french"))}</div>
 <p class="small">{e(T["long_foot"])}</p></div>
 </section>
 <section class="part"><p class="label">{e(T["inc_label"])}</p>{ul(T["included"])}</section>
